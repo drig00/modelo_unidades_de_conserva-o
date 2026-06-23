@@ -318,86 +318,86 @@ with aba3:
     else:
         faixa_area = "Muito Grande"
 
-if st.button("Calcular Probabilidade"):
-    entrada = pd.DataFrame(
-        [
-            {
-                "categoria_manejo": categoria,
-                "esfera_administrativa": esfera,
-                "categoria_iucn": categoria_iucn,
-                "uf": uf_pred,
-                "idade_uc": idade,
-                "idade_em_2018": idade_2018,
-                "area": area,
-                "log_area": log_area,
-                "categoria_esfera": categoria + "_" + esfera,
-                "faixa_idade": faixa_idade,
-                "faixa_idade_2018": faixa_idade_2018,
-                "faixa_area": faixa_area,
-            }
-        ]
-    )
-
-    prob = modelo.predict_proba(
-        entrada
-    )[0][1]
-
-    st.metric(
-        "Probabilidade de possuir conselho gestor",
-        f"{prob*100:.1f}%"
-    )
-
-    if prob >= 0.70:
-
-        st.success(
-            "Alta probabilidade de possuir conselho gestor."
+    if st.button("Calcular Probabilidade"):
+        entrada = pd.DataFrame(
+            [
+                {
+                    "categoria_manejo": categoria,
+                    "esfera_administrativa": esfera,
+                    "categoria_iucn": categoria_iucn,
+                    "uf": uf_pred,
+                    "idade_uc": idade,
+                    "idade_em_2018": idade_2018,
+                    "area": area,
+                    "log_area": log_area,
+                    "categoria_esfera": categoria + "_" + esfera,
+                    "faixa_idade": faixa_idade,
+                    "faixa_idade_2018": faixa_idade_2018,
+                    "faixa_area": faixa_area,
+                }
+            ]
         )
 
-    elif prob >= 0.40:
+        prob = modelo.predict_proba(
+            entrada
+        )[0][1]
 
-        st.warning(
-            "Probabilidade intermediária de possuir conselho gestor."
+        st.metric(
+            "Probabilidade de possuir conselho gestor",
+            f"{prob*100:.1f}%"
         )
 
-    else:
+        if prob >= 0.70:
 
-        st.error(
-            "Baixa probabilidade de possuir conselho gestor."
-        )
+            st.success(
+                "Alta probabilidade de possuir conselho gestor."
+            )
 
-st.divider()
+        elif prob >= 0.40:
 
-with st.expander("O que é a classificação IUCN?"):
+            st.warning(
+                "Probabilidade intermediária de possuir conselho gestor."
+            )
 
-    st.markdown("""
-### Classificação Internacional IUCN
+        else:
 
-A IUCN (União Internacional para Conservação da Natureza)
-é uma organização internacional que classifica áreas
-protegidas conforme seu nível de proteção ambiental.
+            st.error(
+                "Baixa probabilidade de possuir conselho gestor."
+            )
 
-**Category Ia**
-→ Reserva Natural Estrita
+    st.divider()
 
-**Category II**
-→ Parque Nacional
+    with st.expander("O que é a classificação IUCN?"):
 
-**Category III**
-→ Monumento Natural
+        st.markdown("""
+    ### Classificação Internacional IUCN
 
-**Category IV**
-→ Manejo de Habitat e Espécies
+    A IUCN (União Internacional para Conservação da Natureza)
+    é uma organização internacional que classifica áreas
+    protegidas conforme seu nível de proteção ambiental.
 
-**Category V**
-→ Paisagem Protegida
+    **Category Ia**
+    → Reserva Natural Estrita
 
-**Category VI**
-→ Uso Sustentável dos Recursos Naturais
+    **Category II**
+    → Parque Nacional
 
-Essa classificação é utilizada internacionalmente para
-indicar o grau de proteção ambiental e as atividades
-permitidas em cada Unidade de Conservação.
-    """)
+    **Category III**
+    → Monumento Natural
+
+    **Category IV**
+    → Manejo de Habitat e Espécies
+
+    **Category V**
+    → Paisagem Protegida
+
+    **Category VI**
+    → Uso Sustentável dos Recursos Naturais
+
+    Essa classificação é utilizada internacionalmente para
+    indicar o grau de proteção ambiental e as atividades
+    permitidas em cada Unidade de Conservação.
+        """)
 
 
 combinadas = df[df["uf"].str.contains(",", na=False)]
